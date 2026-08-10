@@ -1,0 +1,103 @@
+<!--
+titulo: Loja Solidária — Sininhos Oportunos
+descricao: Visita a Loja Solidária da Associação Sininhos Oportunos em Arrifana. Roupa, brinquedos, mobiliário e outros artigos em segunda mão a preços simbólicos. Ao comprar, ajudas a associação.
+-->
+<jsonld>
+  {
+    "@context": "https://schema.org",
+    "@type": "Store",
+    "name": "Loja Solidária Sininhos Oportunos",
+    "url": "https://sininhosoportunos.pt/loja/",
+    "image": "https://sininhosoportunos.pt/assets/img/og.jpg",
+    "description": "Loja solidária com roupa, brinquedos, mobiliário e outros bens em segunda mão a preços simbólicos.",
+    "email": "geral@sininhosoportunos.pt",
+    "telephone": "+351935913401",
+    "parentOrganization": {
+      "@type": "NGO",
+      "name": "Sininhos Oportunos",
+      "url": "https://sininhosoportunos.pt/"
+    },
+    "address": {
+      "@type": "PostalAddress",
+      "streetAddress": "Rua da Buciqueira 179B",
+      "addressLocality": "Arrifana",
+      "addressRegion": "Aveiro",
+      "postalCode": "3700-447",
+      "addressCountry": "PT"
+    },
+    "geo": {
+      "@type": "GeoCoordinates",
+      "latitude": 40.908562,
+      "longitude": -8.498339
+    },
+    "openingHoursSpecification": [
+      {
+        "@type": "OpeningHoursSpecification",
+        "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
+        "opens": "10:00",
+        "closes": "18:00"
+      },
+      {
+        "@type": "OpeningHoursSpecification",
+        "dayOfWeek": "Saturday",
+        "opens": "10:00",
+        "closes": "13:00"
+      }
+    ]
+  }
+</jsonld>
+
+    <!-- ================= HERO ================= -->
+    <section class="hero" style="--hero-img:url('/assets/img/hero-loja.webp')">
+      <div class="hero__inner">
+        <h1 data-reveal="down">Loja Solidária</h1>
+        <p class="hero__sub" data-reveal data-reveal-delay="150">
+          Descobre tesouros únicos e ajuda-nos a fazer a diferença.
+        </p>
+      </div>
+    </section>
+
+    <!-- ================= INFORMAÇÃO + MAPA ================= -->
+    <section class="section">
+      <div class="container shop-grid">
+        <div data-reveal>
+          <p class="shop-intro">
+            A nossa loja vende roupa, brinquedos, mobiliário e outros bens em segunda mão a preços
+            simbólicos. O objetivo é dar uma segunda vida às peças e ajudar quem precisa.
+          </p>
+
+          <div class="shop-details">
+            <div class="detail">
+              <svg aria-hidden="true"><use href="/assets/img/icons.svg#ico-location"></use></svg>
+              <span>
+                <strong>Onde estamos</strong>
+                Rua da Buciqueira 179B, 3700-447 Arrifana, Santa Maria da Feira, Aveiro
+              </span>
+            </div>
+            <div class="detail">
+              <svg aria-hidden="true"><use href="/assets/img/icons.svg#ico-clock"></use></svg>
+              <span>
+                <strong>Horário</strong>
+                Segunda a Sexta: 10h – 18h<br />
+                Sábado: 10h – 13h
+              </span>
+            </div>
+          </div>
+
+          <a class="btn btn--green btn--lg" href="/doar-bens/">Quero doar bens</a>
+        </div>
+
+        <div class="map" data-reveal data-reveal-delay="150">
+          <iframe
+            src="https://www.openstreetmap.org/export/embed.html?bbox=-8.5023%2C40.9066%2C-8.4943%2C40.9106&amp;layer=mapnik&amp;marker=40.908562%2C-8.498339"
+            title="Mapa da Loja Solidária em Arrifana"
+            loading="lazy"
+            referrerpolicy="no-referrer"></iframe>
+          <div class="map__foot">
+            <span>Arrifana, Santa Maria da Feira</span>
+            <a href="https://www.google.com/maps/search/?api=1&amp;query=40.908562%2C-8.498339"
+               target="_blank" rel="noopener">Abrir no Google Maps</a>
+          </div>
+        </div>
+      </div>
+    </section>
