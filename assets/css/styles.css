@@ -371,9 +371,18 @@ a.contact-method__value:hover{color:var(--green)}
 @media (min-width:768px){.footer-grid{grid-template-columns:repeat(2, 1fr)}}
 @media (min-width:1024px){.footer-grid{grid-template-columns:2fr 1fr 1fr;gap:4rem}}
 
-.footer-brand{display:flex;flex-direction:column;align-items:flex-start;gap:1rem}
-.footer-brand__logo{height:64px;width:auto}
+.footer-brand{display:flex;flex-direction:column;align-items:flex-start;gap:1.25rem}
+/* O lettering do logótipo é verde-escuro: sobre o #111827 do rodapé ficaria a 3:1.
+   Assenta-se num cartão claro em vez de se recolorir a arte. */
+.footer-brand__logo{
+  display:inline-block;background:#fff;border-radius:14px;padding:.8rem 1.1rem;
+  transition:transform var(--t), box-shadow var(--t);
+}
+.footer-brand__logo:hover{transform:translateY(-2px);box-shadow:0 10px 20px -8px rgb(0 0 0 / .6)}
+.footer-brand__logo img{height:52px;width:auto;display:block}
 .footer-brand p{line-height:1.6;font-size:.9rem}
+/* Rede de segurança: qualquer título dentro do rodapé escuro tem de ser claro. */
+.site-footer h3{color:#f3f4f6}
 .site-footer h4{
   color:#e5e7eb;font-size:.8rem;font-weight:600;text-transform:uppercase;
   letter-spacing:.1em;margin-bottom:1.25rem;

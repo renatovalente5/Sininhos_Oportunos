@@ -155,7 +155,11 @@ def rodape():
   <footer class="site-footer">
     <div class="container footer-grid">
       <div class="footer-brand">
-        <h3>Sininhos Oportunos</h3>
+        <a class="footer-brand__logo" href="/" aria-label="Sininhos Oportunos — página inicial">
+          <img src="/assets/img/logo.webp"
+               srcset="/assets/img/logo.webp 572w, /assets/img/logo@2x.webp 1144w" sizes="140px"
+               alt="Sininhos Oportunos" width="572" height="216" />
+        </a>
         <p>{MISSAO}</p>
       </div>
 
