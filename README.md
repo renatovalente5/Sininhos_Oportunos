@@ -3,7 +3,8 @@
 Site institucional da **Associação Sininhos Oportunos** — associação cultural e solidária com loja
 de bens em segunda mão, em Arrifana (Santa Maria da Feira, Aveiro).
 
-- **Stack:** site estático (HTML/CSS/JS), sem framework e sem dependências. Alojado no **GitHub Pages**.
+- **Stack:** site estático (HTML/CSS/JS), sem framework e sem dependências. Alojado num **Worker da Cloudflare** só de
+  ficheiros (`sininhos-oportunos-site`) desde 14 dez 2026 (já não no GitHub Pages).
 - **Domínio:** [sininhosoportunos.pt](https://sininhosoportunos.pt/)
 - **Sem cookies, sem analytics, sem pedidos a terceiros** (as tipografias e os ícones estão no próprio site).
 
@@ -51,7 +52,7 @@ Depois de mexer em qualquer um deles:
 python3 _source/build.py
 ```
 
-O script reescreve os HTML na raiz. Não tem dependências e **não corre no GitHub Pages** — o que é
+O script reescreve os HTML na raiz. Não tem dependências e **não corre na publicação** — o que é
 publicado é o resultado, já commitado.
 
 ## Imagens
@@ -61,5 +62,5 @@ WebP e redimensionadas (o logótipo original tinha 3747×1392 px e 2,6 MB).
 
 ## Publicação
 
-Qualquer push para `main` publica o site. Definições em *Settings → Pages*: origem `main` / `/ (root)`,
-domínio personalizado `sininhosoportunos.pt`, *Enforce HTTPS* ativo.
+Qualquer push para `main` publica o site no Worker `sininhos-oportunos-site` (rota `sininhosoportunos.pt/*`), pelo
+`.github/workflows/publicar.yml`: sem o `_source/`, o CNAME e o README.
