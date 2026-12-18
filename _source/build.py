@@ -23,6 +23,9 @@ SITE = 'https://sininhosoportunos.pt'
 EMAIL = 'geral@sininhosoportunos.pt'
 TELEFONE = '935 913 401'
 TELEFONE_E164 = '+351935913401'
+# Custo da chamada (DL 59/2021, art. 3.º): vai junto de CADA número que se vê, e de cada
+# botão de ligar. Nas páginas (_source/pages/*.html) está escrito ao lado do número.
+NOTA_CHAMADA = 'Chamada para a rede móvel nacional'
 MORADA = 'Rua da Buciqueira 179B, 3700-447 Arrifana, Santa Maria da Feira, Aveiro'
 FACEBOOK = 'https://www.facebook.com/sininhosoportunos'
 INSTAGRAM = 'https://www.instagram.com/sininhosoportunos'
@@ -183,7 +186,10 @@ def rodape():
         </div>
         <div class="footer-contact">
           {icone('phone')}
-          <a href="tel:{TELEFONE_E164}">{TELEFONE}</a>
+          <span class="footer-contact__tel">
+            <a href="tel:{TELEFONE_E164}">{TELEFONE}</a>
+            <small class="nota-chamada">{NOTA_CHAMADA}</small>
+          </span>
         </div>
         <div class="footer-contact">
           {icone('location')}
