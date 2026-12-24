@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-Gerador de páginas — Sininhos Oportunos (desenho de dezembro de 2026: os sininhos no varão).
+Gerador de páginas — Sininhos Oportunos (desenho de dezembro de 2026: os sininhos no varão, em 3D).
 
 O site publicado é HTML estático: este script corre À MÃO, no computador, depois de mexer em
 `_source/pages/*.html` ou nas partes comuns aqui em baixo, e grava os HTML na raiz do projeto.
@@ -71,21 +71,16 @@ def icone(nome):
             f'stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">{ICONES[nome]}</svg>')
 
 
-# O contorno do sino foi medido no logótipo da associação (o símbolo, sem a fada) e desenhado simétrico.
-SINO = ('<svg class="sino__forma" viewBox="0 0 600 600" aria-hidden="true">'
-        '<circle class="sino__badalo" cx="300" cy="532" r="60"/>'
-        '<circle class="sino__argola" cx="300" cy="74" r="50"/>'
-        '<path class="sino__corpo" d="M300 86c78 0 142 26 172 82 22 41 28 90 39 144 13 66 26 108 49 146 11 18 21 31 28 40 '
-        '6 8 4 16-6 20-83 28-182 40-282 40s-199-12-282-40c-10-4-12-12-6-20 7-9 17-22 28-40 23-38 36-80 49-146 '
-        '11-54 17-103 39-144 30-56 94-82 172-82Z"/></svg>')
+# As imagens dos sininhos, para quando o browser não os desenha (saem do próprio 3D: `_source/fotografar.mjs`)
+IMAGENS = {'loja': 'verde', 'associacao': 'verde', 'doar': 'claro', 'erro': 'claro', 'donativos': 'escuro'}
 
 
-def sino(cor, nome, dentro, href=None, classe=''):
-    """Um sininho pendurado no varão. `nome` liga o da página inicial ao da página (a passagem de uma à outra)."""
+def sino(nome, dentro='', href=None, classe=''):
+    """Um sininho pendurado no varão, com o texto por baixo. O lugar (data-sino) é desenhado em 3D pelo sininhos.js."""
     etiqueta, fecho = (f'a href="{href}"', 'a') if href else ('div', 'div')
-    return (f'<{etiqueta} class="sino sino--{cor} {classe}" data-sino style="--nome: sino-{nome}">'
-            f'<span class="sino__fio"></span><span class="sino__peca">{SINO}'
-            f'<span class="sino__texto">{dentro}</span></span></{fecho}>')
+    texto = f'<span class="sino__texto">{dentro}</span>' if dentro else ''
+    return (f'<{etiqueta} class="{("sino " + classe).strip()}"><i class="sino__peca" data-sino="{nome}" aria-hidden="true">'
+            f'<noscript><img src="/assets/img/sino-{IMAGENS.get(nome, "dourado")}.webp" width="896" height="896" alt="" /></noscript></i>{texto}</{fecho}>')
 
 
 def copiar(valor, o_que, feito):
@@ -142,16 +137,18 @@ def onde(horario=True, telefone=True, chegar=True):
 
 PECAS = {
     'SINOS': '\n          '.join([
-        sino('verde', 'loja', '<strong>Loja</strong><span>Segunda a sexta 10h–18h<br />Sábado 10h–13h</span>', '/loja/'),
-        sino('folha', 'doar', '<strong>Doar bens</strong><span>Entregas na loja<br />ou vamos buscar</span>', '/doar-bens/'),
-        sino('ocre', 'aulas', '<strong>Aulas de&nbsp;artes</strong><span>Gratuitas<br />Sábados 10h–12h</span>', '/aulas-de-artes/'),
-        sino('escuro', 'donativos', '<strong>Donativos</strong><span>MB WAY<br />ou transferência</span>', '/donativos/'),
+        sino('loja', '<strong>Loja</strong><span>Segunda a sexta 10h–18h<br />Sábado 10h–13h</span>', '/loja/'),
+        sino('doar', '<strong>Doar bens</strong><span>Entregas na loja<br />ou vamos buscar</span>', '/doar-bens/'),
+        sino('aulas', '<strong>Aulas de&nbsp;artes</strong><span>Gratuitas<br />Sábados 10h–12h</span>', '/aulas-de-artes/'),
+        sino('donativos', '<strong>Donativos</strong><span>MB WAY<br />ou transferência</span>', '/donativos/'),
     ]),
-    'SINO_LOJA': sino('verde', 'loja', '<span>Segunda a sexta</span><strong>10h – 18h</strong><span>Sábado</span><strong>10h – 13h</strong>', classe='sino--grande'),
-    'SINO_DOAR': sino('folha', 'doar', '<span>Não podes entregar?</span><strong>Nós vamos buscar</strong>', classe='sino--grande'),
-    'SINO_AULAS': sino('ocre', 'aulas', '<span>Sábados</span><strong>10h – 12h</strong><span>A partir dos 10 anos</span>', classe='sino--grande'),
-    'SINO_DONATIVOS': sino('escuro', 'donativos', f'<span>MB WAY</span><strong>{TELEFONE}</strong><small>{NOTA_CHAMADA}</small>' + copiar('935913401', 'o número', 'Número copiado'), classe='sino--grande'),
-    'SINO_404': sino('folha', 'erro', '<strong>404</strong>', classe='sino--grande'),
+    'SINO_LOJA': sino('loja', '<span>Segunda a sexta</span><strong>10h – 18h</strong><span>Sábado</span><strong>10h – 13h</strong>', classe='sino--grande sino--pares'),
+    'SINO_DOAR': sino('doar', '<span>Não podes entregar?</span><strong>Nós vamos buscar</strong>', classe='sino--grande'),
+    'SINO_AULAS': sino('aulas', '<span>Sábados</span><strong>10h – 12h</strong><span>A partir dos 10 anos</span>', classe='sino--grande'),
+    'SINO_DONATIVOS': sino('donativos', f'<span>MB WAY</span><strong>{TELEFONE}</strong><small>{NOTA_CHAMADA}</small>' + copiar('935913401', 'o número', 'Número copiado'), classe='sino--grande'),
+    'SINOS_DIAS': sino('quarta') + sino('sabado'),
+    'SINO_ASSOCIACAO': sino('associacao', classe='sino--grande sino--so'),
+    'SINO_404': sino('erro', classe='sino--grande sino--so'),
     'ONDE': onde(),
     'ONDE_LOJA': onde(horario=False, chegar=False),
     'ONDE_DOAR': onde(telefone=False),
@@ -209,6 +206,7 @@ def cabeca(meta, slug):
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="format-detection" content="telephone=no">
   <title>{meta['titulo']}</title>
   <meta name="description" content="{meta['descricao']}" />
   <meta name="theme-color" content="#ffffff" />
@@ -229,6 +227,7 @@ def cabeca(meta, slug):
   <link rel="preload" as="font" type="font/woff2" href="/assets/fonts/gabarito.woff2" crossorigin />
   <link rel="stylesheet" href="/assets/css/site.css" />
   <script>document.documentElement.classList.add('js')</script>
+  <script src="/assets/js/sininhos.js" defer></script>
   <script src="/assets/js/site.js" defer></script>
   <script src="/assets/js/mapa.js" defer></script>{ld}
 </head>'''

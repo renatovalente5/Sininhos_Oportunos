@@ -32,13 +32,13 @@ contactos/            Contactos e mapa
 legal/                Política de Privacidade
 404.html              Página de erro
 assets/css/site.css   o estilo todo
-assets/js/site.js     cabeçalho, menu, balanço dos sininhos, copiar
+assets/js/sininhos.js os sininhos: desenho em 3D, balanço, luz (WebGL2, sem bibliotecas)
+assets/js/site.js     cabeçalho, menu, copiar, secções que aparecem, mudar de página sem recarregar
 assets/js/mapa.js     a fachada do mapa da Google (legal-comum 1.1.8): só carrega ao tocar
 _source/              gerador, páginas e fotografias (não faz parte do site)
 ```
 
 As fotografias são das aulas de artes e vêm da página de Facebook da associação. Não mostram caras.
-A imagem de partilha (`assets/img/og.jpg`) é uma fotografia de `_source/partilha.html` a 1200×630.
 
 ## Editar o site
 
@@ -63,6 +63,22 @@ publicado é o resultado, já commitado.
 
 Os originais estão em `_source/imagens-originais/`. As versões publicadas em `assets/img/` estão em
 WebP e redimensionadas (o logótipo original tinha 3747×1392 px e 2,6 MB).
+
+## Os sininhos
+
+Cada `[data-sino]` da página é o lugar de um sino, com as cores em `SINOS`, no `assets/js/sininhos.js`. São desenhados
+numa só tela por cima da página e pendurados na linha da secção onde estão (a grossura da linha e dos cordões é a
+`--linha`, no `site.css`). Não fazem som, balançam muito pouco e param quando saem do ecrã.
+
+Sem JavaScript, sem placa gráfica ou num aparelho lento, ficam as imagens `assets/img/sino-*.webp`. Essas imagens e a
+de partilha (`assets/img/og.jpg`, a partir de `_source/partilha.html`) são fotografias dos próprios sinos. Depois de
+mexer no desenho, voltam a tirar-se com (precisa do Playwright; `PLAYWRIGHT` é uma pasta que o tenha instalado):
+
+```bash
+PLAYWRIGHT=../carimbo node _source/fotografar.mjs
+```
+
+Com «reduzir movimento» ligado no aparelho, os sinos ficam parados e as páginas mudam sem animação.
 
 ## Publicação
 

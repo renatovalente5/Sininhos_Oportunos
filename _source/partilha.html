@@ -1,14 +1,19 @@
 <!doctype html>
-<!-- A imagem de partilha (assets/img/og.jpg, 1200x630): fotografar esta página com o servidor local ligado. -->
+<!-- A imagem de partilha (assets/img/og.jpg, 1200x630). Tira-se com o _source/fotografar.mjs. -->
 <html lang="pt-PT"><head><meta charset="utf-8"><title>Partilha</title><link rel="stylesheet" href="/assets/css/site.css">
 <style>
 body { width: 1200px; height: 630px; min-height: 0; overflow: hidden; align-items: center; }
-img { height: 236px; width: auto; margin: 44px 0 40px; }
+body > img { height: 226px; width: auto; margin: 40px 0 36px; }
 .varao { width: 1200px; }
-.varao__sinos { padding: 0 90px; gap: 36px; }
-.sino, .sino * { animation: none !important; }
+.varao__sinos { padding: 0 70px; gap: 30px; }
+.varao .sino { --largo: 218px; --fio: 40px; }
+.varao .sino:nth-child(2) { --fio: 74px; }
+.varao .sino:nth-child(3) { --fio: 30px; }
+.varao .sino:nth-child(4) { --fio: 60px; }
 </style></head>
-<body><img src="/assets/img/logo@2x.webp" alt=""><div class="varao"><div class="varao__sinos"><a href="/loja/" class="sino sino--verde " data-sino style="--nome: sino-loja"><span class="sino__fio"></span><span class="sino__peca"><svg class="sino__forma" viewBox="0 0 600 600" aria-hidden="true"><circle class="sino__badalo" cx="300" cy="532" r="60"/><circle class="sino__argola" cx="300" cy="74" r="50"/><path class="sino__corpo" d="M300 86c78 0 142 26 172 82 22 41 28 90 39 144 13 66 26 108 49 146 11 18 21 31 28 40 6 8 4 16-6 20-83 28-182 40-282 40s-199-12-282-40c-10-4-12-12-6-20 7-9 17-22 28-40 23-38 36-80 49-146 11-54 17-103 39-144 30-56 94-82 172-82Z"/></svg></span></a>
-          <a href="/doar-bens/" class="sino sino--folha " data-sino style="--nome: sino-doar"><span class="sino__fio"></span><span class="sino__peca"><svg class="sino__forma" viewBox="0 0 600 600" aria-hidden="true"><circle class="sino__badalo" cx="300" cy="532" r="60"/><circle class="sino__argola" cx="300" cy="74" r="50"/><path class="sino__corpo" d="M300 86c78 0 142 26 172 82 22 41 28 90 39 144 13 66 26 108 49 146 11 18 21 31 28 40 6 8 4 16-6 20-83 28-182 40-282 40s-199-12-282-40c-10-4-12-12-6-20 7-9 17-22 28-40 23-38 36-80 49-146 11-54 17-103 39-144 30-56 94-82 172-82Z"/></svg></span></a>
-          <a href="/aulas-de-artes/" class="sino sino--ocre " data-sino style="--nome: sino-aulas"><span class="sino__fio"></span><span class="sino__peca"><svg class="sino__forma" viewBox="0 0 600 600" aria-hidden="true"><circle class="sino__badalo" cx="300" cy="532" r="60"/><circle class="sino__argola" cx="300" cy="74" r="50"/><path class="sino__corpo" d="M300 86c78 0 142 26 172 82 22 41 28 90 39 144 13 66 26 108 49 146 11 18 21 31 28 40 6 8 4 16-6 20-83 28-182 40-282 40s-199-12-282-40c-10-4-12-12-6-20 7-9 17-22 28-40 23-38 36-80 49-146 11-54 17-103 39-144 30-56 94-82 172-82Z"/></svg></span></a>
-          <a href="/donativos/" class="sino sino--escuro " data-sino style="--nome: sino-donativos"><span class="sino__fio"></span><span class="sino__peca"><svg class="sino__forma" viewBox="0 0 600 600" aria-hidden="true"><circle class="sino__badalo" cx="300" cy="532" r="60"/><circle class="sino__argola" cx="300" cy="74" r="50"/><path class="sino__corpo" d="M300 86c78 0 142 26 172 82 22 41 28 90 39 144 13 66 26 108 49 146 11 18 21 31 28 40 6 8 4 16-6 20-83 28-182 40-282 40s-199-12-282-40c-10-4-12-12-6-20 7-9 17-22 28-40 23-38 36-80 49-146 11-54 17-103 39-144 30-56 94-82 172-82Z"/></svg></span></a></div></div></body></html>
+<body><img src="/assets/img/logo@2x.webp" alt=""><div class="varao"><div class="varao__sinos">
+<div class="sino"><i class="sino__peca" data-sino="loja"></i></div>
+<div class="sino"><i class="sino__peca" data-sino="doar"></i></div>
+<div class="sino"><i class="sino__peca" data-sino="aulas"></i></div>
+<div class="sino"><i class="sino__peca" data-sino="donativos"></i></div>
+</div></div><script src="/assets/js/sininhos.js"></script></body></html>

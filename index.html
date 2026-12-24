@@ -3,6 +3,7 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="format-detection" content="telephone=no">
   <title>Sininhos Oportunos | Associação cultural e solidária em Arrifana</title>
   <meta name="description" content="Uma associação cultural que apoia quem mais precisa. Loja solidária, recolha de bens e aulas de artes gratuitas para crianças, em Arrifana, Santa Maria da Feira." />
   <meta name="theme-color" content="#ffffff" />
@@ -23,6 +24,7 @@
   <link rel="preload" as="font" type="font/woff2" href="/assets/fonts/gabarito.woff2" crossorigin />
   <link rel="stylesheet" href="/assets/css/site.css" />
   <script>document.documentElement.classList.add('js')</script>
+  <script src="/assets/js/sininhos.js" defer></script>
   <script src="/assets/js/site.js" defer></script>
   <script src="/assets/js/mapa.js" defer></script>
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "NGO", "name": "Sininhos Oportunos", "alternateName": "Associação Sininhos Oportunos", "url": "https://sininhosoportunos.pt/", "logo": "https://sininhosoportunos.pt/assets/img/favicon.png", "image": "https://sininhosoportunos.pt/assets/img/og.jpg", "description": "Uma associação cultural que apoia quem mais precisa.", "email": "geral@sininhosoportunos.pt", "telephone": "+351935913401", "address": {"@type": "PostalAddress", "streetAddress": "Rua da Buciqueira 179B", "addressLocality": "Arrifana", "addressRegion": "Aveiro", "postalCode": "3700-447", "addressCountry": "PT"}, "sameAs": ["https://www.facebook.com/sininhosoportunos", "https://www.instagram.com/sininhosoportunos"]}</script>
@@ -50,10 +52,10 @@
         <h1 class="contentor">Uma associação cultural que apoia quem mais precisa.</h1>
         <nav class="varao" aria-label="O que procuras">
           <div class="varao__sinos contentor">
-          <a href="/loja/" class="sino sino--verde " data-sino style="--nome: sino-loja"><span class="sino__fio"></span><span class="sino__peca"><svg class="sino__forma" viewBox="0 0 600 600" aria-hidden="true"><circle class="sino__badalo" cx="300" cy="532" r="60"/><circle class="sino__argola" cx="300" cy="74" r="50"/><path class="sino__corpo" d="M300 86c78 0 142 26 172 82 22 41 28 90 39 144 13 66 26 108 49 146 11 18 21 31 28 40 6 8 4 16-6 20-83 28-182 40-282 40s-199-12-282-40c-10-4-12-12-6-20 7-9 17-22 28-40 23-38 36-80 49-146 11-54 17-103 39-144 30-56 94-82 172-82Z"/></svg><span class="sino__texto"><strong>Loja</strong><span>Segunda a sexta 10h–18h<br />Sábado 10h–13h</span></span></span></a>
-          <a href="/doar-bens/" class="sino sino--folha " data-sino style="--nome: sino-doar"><span class="sino__fio"></span><span class="sino__peca"><svg class="sino__forma" viewBox="0 0 600 600" aria-hidden="true"><circle class="sino__badalo" cx="300" cy="532" r="60"/><circle class="sino__argola" cx="300" cy="74" r="50"/><path class="sino__corpo" d="M300 86c78 0 142 26 172 82 22 41 28 90 39 144 13 66 26 108 49 146 11 18 21 31 28 40 6 8 4 16-6 20-83 28-182 40-282 40s-199-12-282-40c-10-4-12-12-6-20 7-9 17-22 28-40 23-38 36-80 49-146 11-54 17-103 39-144 30-56 94-82 172-82Z"/></svg><span class="sino__texto"><strong>Doar bens</strong><span>Entregas na loja<br />ou vamos buscar</span></span></span></a>
-          <a href="/aulas-de-artes/" class="sino sino--ocre " data-sino style="--nome: sino-aulas"><span class="sino__fio"></span><span class="sino__peca"><svg class="sino__forma" viewBox="0 0 600 600" aria-hidden="true"><circle class="sino__badalo" cx="300" cy="532" r="60"/><circle class="sino__argola" cx="300" cy="74" r="50"/><path class="sino__corpo" d="M300 86c78 0 142 26 172 82 22 41 28 90 39 144 13 66 26 108 49 146 11 18 21 31 28 40 6 8 4 16-6 20-83 28-182 40-282 40s-199-12-282-40c-10-4-12-12-6-20 7-9 17-22 28-40 23-38 36-80 49-146 11-54 17-103 39-144 30-56 94-82 172-82Z"/></svg><span class="sino__texto"><strong>Aulas de&nbsp;artes</strong><span>Gratuitas<br />Sábados 10h–12h</span></span></span></a>
-          <a href="/donativos/" class="sino sino--escuro " data-sino style="--nome: sino-donativos"><span class="sino__fio"></span><span class="sino__peca"><svg class="sino__forma" viewBox="0 0 600 600" aria-hidden="true"><circle class="sino__badalo" cx="300" cy="532" r="60"/><circle class="sino__argola" cx="300" cy="74" r="50"/><path class="sino__corpo" d="M300 86c78 0 142 26 172 82 22 41 28 90 39 144 13 66 26 108 49 146 11 18 21 31 28 40 6 8 4 16-6 20-83 28-182 40-282 40s-199-12-282-40c-10-4-12-12-6-20 7-9 17-22 28-40 23-38 36-80 49-146 11-54 17-103 39-144 30-56 94-82 172-82Z"/></svg><span class="sino__texto"><strong>Donativos</strong><span>MB WAY<br />ou transferência</span></span></span></a>
+          <a href="/loja/" class="sino"><i class="sino__peca" data-sino="loja" aria-hidden="true"><noscript><img src="/assets/img/sino-verde.webp" width="896" height="896" alt="" /></noscript></i><span class="sino__texto"><strong>Loja</strong><span>Segunda a sexta 10h–18h<br />Sábado 10h–13h</span></span></a>
+          <a href="/doar-bens/" class="sino"><i class="sino__peca" data-sino="doar" aria-hidden="true"><noscript><img src="/assets/img/sino-claro.webp" width="896" height="896" alt="" /></noscript></i><span class="sino__texto"><strong>Doar bens</strong><span>Entregas na loja<br />ou vamos buscar</span></span></a>
+          <a href="/aulas-de-artes/" class="sino"><i class="sino__peca" data-sino="aulas" aria-hidden="true"><noscript><img src="/assets/img/sino-dourado.webp" width="896" height="896" alt="" /></noscript></i><span class="sino__texto"><strong>Aulas de&nbsp;artes</strong><span>Gratuitas<br />Sábados 10h–12h</span></span></a>
+          <a href="/donativos/" class="sino"><i class="sino__peca" data-sino="donativos" aria-hidden="true"><noscript><img src="/assets/img/sino-escuro.webp" width="896" height="896" alt="" /></noscript></i><span class="sino__texto"><strong>Donativos</strong><span>MB WAY<br />ou transferência</span></span></a>
           </div>
         </nav>
       </section>
@@ -70,9 +72,12 @@
         </div>
       </section>
 
-      <section class="frase contentor aparece" aria-labelledby="alimentos">
-        <h2 id="alimentos">Às quartas-feiras e aos sábados distribuímos bens alimentares.</h2>
-        <a class="ligacao" href="/sobre/">Conhecer a associação</a>
+      <section class="frase" aria-labelledby="alimentos">
+        <div class="varao varao--dias" aria-hidden="true"><div class="varao__sinos contentor"><div class="sino"><i class="sino__peca" data-sino="quarta" aria-hidden="true"><noscript><img src="/assets/img/sino-dourado.webp" width="896" height="896" alt="" /></noscript></i></div><div class="sino"><i class="sino__peca" data-sino="sabado" aria-hidden="true"><noscript><img src="/assets/img/sino-dourado.webp" width="896" height="896" alt="" /></noscript></i></div></div></div>
+        <div class="frase__texto contentor aparece">
+          <h2 id="alimentos">Às quartas-feiras e aos sábados distribuímos bens alimentares.</h2>
+          <a class="ligacao" href="/sobre/">Conhecer a associação</a>
+        </div>
       </section>
 
       <section class="onde contentor aparece" aria-labelledby="onde">
