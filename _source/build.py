@@ -271,7 +271,7 @@ def cabecalho(ativo):
   <header class="topo" data-topo>
     <div class="topo__barra contentor">
       <a class="topo__marca" href="/" aria-label="Sininhos Oportunos, página inicial">
-        <img src="/assets/img/logo.webp" srcset="/assets/img/logo.webp 1x, /assets/img/logo@2x.webp 2x" width="296" height="112" alt="Sininhos Oportunos" />
+        <img src="/assets/img/logo.webp" srcset="/assets/img/logo.webp 1x, /assets/img/logo-2x.webp 2x" width="296" height="112" alt="Sininhos Oportunos" />
       </a>
       <button class="topo__botao" type="button" aria-expanded="false" aria-controls="menu" data-menu-botao>Menu</button>
       <nav class="menu" id="menu" aria-label="Principal" data-menu>
@@ -285,7 +285,7 @@ def rodape():
     return f'''  <footer class="rodape">
     <div class="contentor rodape__grelha">
       <a class="rodape__marca" href="/" aria-label="Sininhos Oportunos, página inicial">
-        <img src="/assets/img/logo.webp" srcset="/assets/img/logo.webp 1x, /assets/img/logo@2x.webp 2x" width="296" height="112" alt="Sininhos Oportunos" loading="lazy" />
+        <img src="/assets/img/logo.webp" srcset="/assets/img/logo.webp 1x, /assets/img/logo-2x.webp 2x" width="296" height="112" alt="Sininhos Oportunos" loading="lazy" />
       </a>
       <nav class="rodape__menu" aria-label="Rodapé">
         {' '.join(f'<a href="{href}">{nome}</a>' for _, href, nome in MENU)}
