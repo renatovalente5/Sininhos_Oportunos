@@ -22,11 +22,11 @@
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
   <meta name="twitter:card" content="summary_large_image" />
+  <style>@media (prefers-reduced-motion: no-preference) { @view-transition { navigation: auto; } }</style>
   <link rel="preload" as="font" type="font/woff2" href="/assets/fonts/gabarito.woff2" crossorigin />
   <link rel="stylesheet" href="/assets/css/site.css" />
   <script>document.documentElement.classList.add('js')</script>
-  <script src="/assets/js/sininhos.js" defer></script>
-  <script src="/assets/js/site.js" defer></script>
+  <script src="/assets/js/site.js" defer onerror="document.documentElement.classList.remove('js')"></script>
   <script src="/assets/js/mapa.js" defer></script>
 </head>
 <body class="pagina-404">
@@ -47,16 +47,20 @@
       </nav>
     </div>
   </header>
-  <main id="conteudo">
-<section class="entrada">
-        <div class="entrada__texto contentor">
-          <h1>Não encontrámos esta página</h1>
-          <p class="entrada__frase">O endereço pode estar errado ou a página pode ter mudado de sítio.</p>
-          <a class="botao" href="/">Voltar ao início</a>
-        </div>
-        <div class="varao varao--um"><div class="varao__sinos contentor"><div class="sino sino--grande sino--so"><i class="sino__peca" data-sino="erro" aria-hidden="true"><noscript><img src="/assets/img/sino-claro.webp" width="896" height="896" alt="" /></noscript></i></div></div></div>
+  <div class="conteudo" id="conteudo" role="main">
+<section class="capa contentor">
+        <h1>Não encontrámos esta página</h1>
+        <p class="entrada__frase">O endereço pode estar errado ou a página pode ter mudado de sítio.</p>
+        <a class="botao" href="/">Voltar ao início</a>
+        <nav class="quadro" aria-label="O que procuras">
+          <a href="/aulas-de-artes/" class="bloco tema-aulas bloco--foto"><span class="fundo"><img class="foto " src="/assets/img/maos-a-pintar-576.webp" srcset="/assets/img/maos-a-pintar-576.webp 576w, /assets/img/maos-a-pintar-1152.webp 1152w" sizes="(min-width: 1368px) 612px, (min-width: 900px) 46vw, calc(100vw - 40px)" width="1152" height="1440" alt="" fetchpriority="high" decoding="async" /></span><svg class="sininho" viewBox="0 0 64 124" aria-hidden="true"><path class="sininho__fio" d="M32 0v45"/><g transform="translate(0 44)"><circle class="sininho__argola" cx="32" cy="8.5" r="5.75"/><path d="M32 13C21 13 16.2 20.6 15 31.5 13.9 42 11.6 48.9 5.2 56.3c-1.9 2.2-.8 5.3 2.1 5.8 7.7 1.4 16 2.1 24.7 2.1s17-.7 24.7-2.1c2.9-.5 4-3.6 2.1-5.8C52.4 48.9 50.1 42 49 31.5 47.8 20.6 43 13 32 13Z"/><path class="sininho__badalo" d="M22.6 67.8c3 .2 6.2.3 9.4.3s6.4-.1 9.4-.3a9.5 9.5 0 0 1-18.8 0Z"/></g></svg><strong>Aulas de&nbsp;artes gratuitas</strong><span class="bloco__info">Sábados, das 10h às 12h</span></a>
+          <a href="/loja/" class="bloco tema-loja"><svg class="sininho" viewBox="0 0 64 124" aria-hidden="true"><path class="sininho__fio" d="M32 0v45"/><g transform="translate(0 44)"><circle class="sininho__argola" cx="32" cy="8.5" r="5.75"/><path d="M32 13C21 13 16.2 20.6 15 31.5 13.9 42 11.6 48.9 5.2 56.3c-1.9 2.2-.8 5.3 2.1 5.8 7.7 1.4 16 2.1 24.7 2.1s17-.7 24.7-2.1c2.9-.5 4-3.6 2.1-5.8C52.4 48.9 50.1 42 49 31.5 47.8 20.6 43 13 32 13Z"/><path class="sininho__badalo" d="M22.6 67.8c3 .2 6.2.3 9.4.3s6.4-.1 9.4-.3a9.5 9.5 0 0 1-18.8 0Z"/></g></svg><strong>Loja</strong><span class="bloco__info">Seg. a sex. <b>10h–18h</b><br />Sábado <b>10h–13h</b></span></a>
+          <a href="/doar-bens/" class="bloco tema-doar"><svg class="sininho" viewBox="0 0 64 124" aria-hidden="true"><path class="sininho__fio" d="M32 0v45"/><g transform="translate(0 44)"><circle class="sininho__argola" cx="32" cy="8.5" r="5.75"/><path d="M32 13C21 13 16.2 20.6 15 31.5 13.9 42 11.6 48.9 5.2 56.3c-1.9 2.2-.8 5.3 2.1 5.8 7.7 1.4 16 2.1 24.7 2.1s17-.7 24.7-2.1c2.9-.5 4-3.6 2.1-5.8C52.4 48.9 50.1 42 49 31.5 47.8 20.6 43 13 32 13Z"/><path class="sininho__badalo" d="M22.6 67.8c3 .2 6.2.3 9.4.3s6.4-.1 9.4-.3a9.5 9.5 0 0 1-18.8 0Z"/></g></svg><strong>Doar bens</strong><span class="bloco__info">Entregas na loja<br />ou vamos buscar</span></a>
+          <a href="/donativos/" class="bloco tema-donativos"><svg class="sininho" viewBox="0 0 64 124" aria-hidden="true"><path class="sininho__fio" d="M32 0v45"/><g transform="translate(0 44)"><circle class="sininho__argola" cx="32" cy="8.5" r="5.75"/><path d="M32 13C21 13 16.2 20.6 15 31.5 13.9 42 11.6 48.9 5.2 56.3c-1.9 2.2-.8 5.3 2.1 5.8 7.7 1.4 16 2.1 24.7 2.1s17-.7 24.7-2.1c2.9-.5 4-3.6 2.1-5.8C52.4 48.9 50.1 42 49 31.5 47.8 20.6 43 13 32 13Z"/><path class="sininho__badalo" d="M22.6 67.8c3 .2 6.2.3 9.4.3s6.4-.1 9.4-.3a9.5 9.5 0 0 1-18.8 0Z"/></g></svg><strong>Donativos</strong><span class="bloco__info">MB WAY<br />ou transferência</span></a>
+          <a href="/sobre/#fazemos" class="bloco tema-alimentos"><svg class="sininho" viewBox="0 0 64 124" aria-hidden="true"><path class="sininho__fio" d="M32 0v45"/><g transform="translate(0 44)"><circle class="sininho__argola" cx="32" cy="8.5" r="5.75"/><path d="M32 13C21 13 16.2 20.6 15 31.5 13.9 42 11.6 48.9 5.2 56.3c-1.9 2.2-.8 5.3 2.1 5.8 7.7 1.4 16 2.1 24.7 2.1s17-.7 24.7-2.1c2.9-.5 4-3.6 2.1-5.8C52.4 48.9 50.1 42 49 31.5 47.8 20.6 43 13 32 13Z"/><path class="sininho__badalo" d="M22.6 67.8c3 .2 6.2.3 9.4.3s6.4-.1 9.4-.3a9.5 9.5 0 0 1-18.8 0Z"/></g></svg><strong>Bens alimentares</strong><span class="bloco__info">Quartas-feiras<br />e sábados</span></a>
+        </nav>
       </section>
-  </main>
+  </div>
   <footer class="rodape">
     <div class="contentor rodape__grelha">
       <a class="rodape__marca" href="/" aria-label="Sininhos Oportunos, página inicial">

@@ -22,18 +22,17 @@ Abre <http://localhost:8120>.
 ## Estrutura
 
 ```
-index.html            Início: os quatro sininhos no varão, que são a navegação
+index.html            Início: o quadro de cinco blocos, que é a navegação
 loja/                 Loja solidária
 doar-bens/            Doar bens
 aulas-de-artes/       Aulas de artes gratuitas
-donativos/            Donativos (MB WAY no sininho, IBAN)
+donativos/            Donativos (MB WAY e IBAN, cada um na sua placa)
 sobre/                A associação
 contactos/            Contactos e mapa
 legal/                Política de Privacidade
 404.html              Página de erro
 assets/css/site.css   o estilo todo
-assets/js/sininhos.js os sininhos: desenho em 3D, balanço, luz (WebGL2, sem bibliotecas)
-assets/js/site.js     cabeçalho, menu, copiar, secções que aparecem, mudar de página sem recarregar
+assets/js/site.js     cabeçalho, menu, copiar e secções que aparecem ao descer
 assets/js/mapa.js     a fachada do mapa da Google (legal-comum 1.1.8): só carrega ao tocar
 _source/              gerador, páginas e fotografias (não faz parte do site)
 ```
@@ -45,10 +44,10 @@ As fotografias são das aulas de artes e vêm da página de Facebook da associa�
 O HTML publicado está pronto a servir — dá para editar diretamente qualquer `index.html`.
 
 Como o cabeçalho, o menu e o rodapé são iguais em todas as páginas, existe um gerador para não
-haver de os alterar sete vezes:
+haver de os alterar nove vezes:
 
 - **Conteúdo de cada página:** `_source/pages/<nome>.html` (metadados no comentário do topo + corpo).
-- **Cabeçalho, menu, rodapé, contactos:** topo do `_source/build.py`.
+- **Cabeçalho, menu, rodapé, contactos, blocos e placas:** `_source/build.py`.
 
 Depois de mexer em qualquer um deles:
 
@@ -64,21 +63,22 @@ publicado é o resultado, já commitado.
 Os originais estão em `_source/imagens-originais/`. As versões publicadas em `assets/img/` estão em
 WebP e redimensionadas (o logótipo original tinha 3747×1392 px e 2,6 MB).
 
-## Os sininhos
+## Os blocos e os sininhos
 
-Cada `[data-sino]` da página é o lugar de um sino, com as cores em `SINOS`, no `assets/js/sininhos.js`. São desenhados
-numa só tela por cima da página e pendurados na linha da secção onde estão (a grossura da linha e dos cordões é a
-`--linha`, no `site.css`). Não fazem som, balançam muito pouco e param quando saem do ecrã.
+Cada assunto tem uma cor (`.tema-loja`, `.tema-doar`…, no `site.css`): é a do bloco dele no início e a da placa na
+página dele. O sininho é um desenho pequeno (`SININHO`, no `build.py`) pendurado do topo de cada bloco; balança uma vez,
+ao de leve, quando a página abre e quando o rato passa. Não faz som.
 
-Sem JavaScript, sem placa gráfica ou num aparelho lento, ficam as imagens `assets/img/sino-*.webp`. Essas imagens e a
-de partilha (`assets/img/og.jpg`, a partir de `_source/partilha.html`) são fotografias dos próprios sinos. Depois de
-mexer no desenho, voltam a tirar-se com (precisa do Playwright; `PLAYWRIGHT` é uma pasta que o tenha instalado):
+De uma página para a outra, o bloco em que se toca cresce até ser a placa (View Transitions, só CSS; onde o browser não
+as tem, a página abre normalmente). Para isso, cada `.tema-…` só pode aparecer uma vez por página. Com «reduzir
+movimento» ligado no aparelho, nada disto se mexe.
+
+A imagem de partilha (`assets/img/og.jpg`) sai de `_source/partilha.html`. Depois de mexer no desenho, volta a tirar-se
+com (precisa do Playwright; `PLAYWRIGHT` é uma pasta que o tenha instalado):
 
 ```bash
 PLAYWRIGHT=../carimbo node _source/fotografar.mjs
 ```
-
-Com «reduzir movimento» ligado no aparelho, os sinos ficam parados e as páginas mudam sem animação.
 
 ## Publicação
 

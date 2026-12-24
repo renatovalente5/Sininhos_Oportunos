@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-Gerador de páginas — Sininhos Oportunos (desenho de dezembro de 2026: os sininhos no varão, em 3D).
+Gerador de páginas — Sininhos Oportunos (desenho de dezembro de 2026: o quadro de cor, com um sininho em cada bloco).
 
 O site publicado é HTML estático: este script corre À MÃO, no computador, depois de mexer em
 `_source/pages/*.html` ou nas partes comuns aqui em baixo, e grava os HTML na raiz do projeto.
@@ -71,20 +71,37 @@ def icone(nome):
             f'stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">{ICONES[nome]}</svg>')
 
 
-# As imagens dos sininhos, para quando o browser não os desenha (saem do próprio 3D: `_source/fotografar.mjs`)
-IMAGENS = {'loja': 'verde', 'associacao': 'verde', 'doar': 'claro', 'erro': 'claro', 'donativos': 'escuro'}
+# O sininho: pende do topo do bloco por um fio. As cores (--c o sino, --b o badalo) são do assunto: `.tema-…` no site.css.
+SININHO = ('<svg class="sininho" viewBox="0 0 64 124" aria-hidden="true"><path class="sininho__fio" d="M32 0v45"/>'
+           '<g transform="translate(0 44)"><circle class="sininho__argola" cx="32" cy="8.5" r="5.75"/>'
+           '<path d="M32 13C21 13 16.2 20.6 15 31.5 13.9 42 11.6 48.9 5.2 56.3c-1.9 2.2-.8 5.3 2.1 5.8 7.7 1.4 16 2.1 24.7 2.1'
+           's17-.7 24.7-2.1c2.9-.5 4-3.6 2.1-5.8C52.4 48.9 50.1 42 49 31.5 47.8 20.6 43 13 32 13Z"/>'
+           '<path class="sininho__badalo" d="M22.6 67.8c3 .2 6.2.3 9.4.3s6.4-.1 9.4-.3a9.5 9.5 0 0 1-18.8 0Z"/></g></svg>')
 
 
-def sino(nome, dentro='', href=None, classe=''):
-    """Um sininho pendurado no varão, com o texto por baixo. O lugar (data-sino) é desenhado em 3D pelo sininhos.js."""
+def fundo(fotografia):
+    return f'<span class="fundo">{fotografia}</span>' if fotografia else ''
+
+
+def bloco(tema, nome, info, href=None, fotografia=''):
+    """Um quadrado de cor com o sininho, o nome e a informação. `tema` dá a cor e liga-o à placa da página dele."""
     etiqueta, fecho = (f'a href="{href}"', 'a') if href else ('div', 'div')
-    texto = f'<span class="sino__texto">{dentro}</span>' if dentro else ''
-    return (f'<{etiqueta} class="{("sino " + classe).strip()}"><i class="sino__peca" data-sino="{nome}" aria-hidden="true">'
-            f'<noscript><img src="/assets/img/sino-{IMAGENS.get(nome, "dourado")}.webp" width="896" height="896" alt="" /></noscript></i>{texto}</{fecho}>')
+    classe = f'bloco tema-{tema}' + (' bloco--foto' if fotografia else '')
+    return (f'<{etiqueta} class="{classe}">{fundo(fotografia)}{SININHO}'
+            f'<strong>{nome}</strong><span class="bloco__info">{info}</span></{fecho}>')
+
+
+def placa(tema, dentro, fotografia=''):
+    """O bloco grande de cada página, com a cor que o assunto tem no início."""
+    return f'<div class="placa tema-{tema}">{fundo(fotografia)}{SININHO}{dentro}</div>'
+
+
+def horas(*pares):
+    return '<dl class="placa__horas">' + ''.join(f'<div><dt>{dia}</dt><dd>{h}</dd></div>' for dia, h in pares) + '</dl>'
 
 
 def copiar(valor, o_que, feito):
-    return (f'<button type="button" class="copiar" data-copiar="{valor}" data-copiado="{feito}">Copiar'
+    return (f'<button type="button" class="copiar" data-copiar="{valor}" data-copiado="{feito}"><span data-copiar-texto>Copiar</span>'
             f'<span class="so-leitor"> {o_que}</span></button>')
 
 
@@ -135,28 +152,42 @@ def onde(horario=True, telefone=True, chegar=True):
         </div>
       </section>'''
 
+def quadro():
+    """Os cinco blocos do início (e do 404)."""
+    return '\n          '.join([
+        bloco('aulas', 'Aulas de&nbsp;artes gratuitas', 'Sábados, das 10h às 12h', '/aulas-de-artes/',
+              foto('maos-a-pintar', '', '(min-width: 1368px) 612px, (min-width: 900px) 46vw, calc(100vw - 40px)', prioridade=True)),
+        bloco('loja', 'Loja', 'Seg. a sex. <b>10h–18h</b><br />Sábado <b>10h–13h</b>', '/loja/'),
+        bloco('doar', 'Doar bens', 'Entregas na loja<br />ou vamos buscar', '/doar-bens/'),
+        bloco('donativos', 'Donativos', 'MB WAY<br />ou transferência', '/donativos/'),
+        bloco('alimentos', 'Bens alimentares', 'Quartas-feiras<br />e sábados', '/sobre/#fazemos'),
+    ])
+
+
 PECAS = {
-    'SINOS': '\n          '.join([
-        sino('loja', '<strong>Loja</strong><span>Segunda a sexta 10h–18h<br />Sábado 10h–13h</span>', '/loja/'),
-        sino('doar', '<strong>Doar bens</strong><span>Entregas na loja<br />ou vamos buscar</span>', '/doar-bens/'),
-        sino('aulas', '<strong>Aulas de&nbsp;artes</strong><span>Gratuitas<br />Sábados 10h–12h</span>', '/aulas-de-artes/'),
-        sino('donativos', '<strong>Donativos</strong><span>MB WAY<br />ou transferência</span>', '/donativos/'),
+    'QUADRO': quadro(),
+    'PLACA_LOJA': placa('loja', horas(('Segunda a sexta', '10h – 18h'), ('Sábado', '10h – 13h'))),
+    'PLACA_DOAR': placa('doar', f'<div><p>Não podes entregar?</p><p class="placa__forte">Nós vamos buscar</p></div>{telefone_bloco()}'),
+    'PLACA_AULAS': placa('aulas', horas(('Sábados', '10h – 12h')) + '<p>A partir dos 10 anos</p>',
+                         foto('maos-a-pintar', 'Mãos de crianças a pintar folhas de outono',
+                              '(min-width: 1368px) 550px, (min-width: 900px) 42vw, calc(100vw - 40px)', prioridade=True)),
+    'PLACA_MBWAY': placa('donativos', f'<h2>MB WAY</h2><p class="placa__forte placa__numero">{TELEFONE}</p><small>{NOTA_CHAMADA}</small>'
+                         + copiar('935913401', 'o número', 'Número copiado')),
+    'PLACA_IBAN': placa('iban', f'<h2>Transferência bancária (IBAN)</h2><p class="placa__iban"><span>{IBAN[:19]}</span> <span>{IBAN[20:]}</span></p>'
+                        + copiar(IBAN.replace(' ', ''), 'o IBAN', 'IBAN copiado')),
+    'BLOCOS_SOBRE': '\n          '.join([
+        bloco('aulas', 'Aulas de&nbsp;artes', 'Gratuitas, aos sábados, das 10h às 12h', '/aulas-de-artes/',
+              foto('folhas-pintadas', '', '(min-width: 1368px) 612px, (min-width: 900px) 46vw, calc(100vw - 40px)')),
+        bloco('loja', 'Loja solidária', 'Bens em segunda mão, a preços simbólicos', '/loja/'),
+        bloco('alimentos', 'Bens alimentares', 'Distribuição às quartas-feiras e aos sábados'),
     ]),
-    'SINO_LOJA': sino('loja', '<span>Segunda a sexta</span><strong>10h – 18h</strong><span>Sábado</span><strong>10h – 13h</strong>', classe='sino--grande sino--pares'),
-    'SINO_DOAR': sino('doar', '<span>Não podes entregar?</span><strong>Nós vamos buscar</strong>', classe='sino--grande'),
-    'SINO_AULAS': sino('aulas', '<span>Sábados</span><strong>10h – 12h</strong><span>A partir dos 10 anos</span>', classe='sino--grande'),
-    'SINO_DONATIVOS': sino('donativos', f'<span>MB WAY</span><strong>{TELEFONE}</strong><small>{NOTA_CHAMADA}</small>' + copiar('935913401', 'o número', 'Número copiado'), classe='sino--grande'),
-    'SINOS_DIAS': sino('quarta') + sino('sabado'),
-    'SINO_ASSOCIACAO': sino('associacao', classe='sino--grande sino--so'),
-    'SINO_404': sino('erro', classe='sino--grande sino--so'),
+    'SININHO': SININHO,
     'ONDE': onde(),
     'ONDE_LOJA': onde(horario=False, chegar=False),
     'ONDE_DOAR': onde(telefone=False),
     'ONDE_AULAS': onde(horario=False, telefone=False),
     'MAPA': mapa(),
     'TELEFONE': telefone_bloco(),
-    'IBAN': IBAN,
-    'COPIAR_IBAN': copiar(IBAN.replace(' ', ''), 'o IBAN', 'IBAN copiado'),
     'EMAIL': EMAIL,
     'RUA': RUA,
     'LOCALIDADE': LOCALIDADE,
@@ -165,12 +196,9 @@ PECAS = {
     'INSTAGRAM': INSTAGRAM,
     'IC_SIM': icone('sim'),
     'IC_NAO': icone('nao'),
-    'FOTO_FOLHAS': foto('folhas-pintadas', 'Folhas pintadas e carimbadas no papel, com uma paleta de tintas', '(min-width: 900px) 460px, 62vw'),
-    'FOTO_MAOS': foto('maos-a-pintar', 'Mãos de crianças a pintar folhas de outono', '(min-width: 900px) 300px, 45vw'),
-    'FOTO_FOLHAS_G': foto('folhas-pintadas', 'Folhas pintadas e carimbadas no papel, com uma paleta de tintas', '(min-width: 900px) 290px, 72vw'),
-    'FOTO_MAOS_G': foto('maos-a-pintar', 'Mãos de crianças a pintar folhas de outono', '(min-width: 900px) 290px, 72vw'),
-    'FOTO_ABOBORA_G': foto('abobora', 'Abóbora de Halloween a ser pintada com um rolo', '(min-width: 900px) 290px, 72vw'),
-    'FOTO_PANO_G': foto('folhas-no-pano', 'Folhas, flores e conchas em cima de um pano, ao lado das tintas', '(min-width: 900px) 290px, 72vw'),
+    'FOTO_FOLHAS_G': foto('folhas-pintadas', 'Folhas pintadas e carimbadas no papel, com uma paleta de tintas', '(min-width: 900px) 400px, 72vw'),
+    'FOTO_ABOBORA_G': foto('abobora', 'Abóbora de Halloween a ser pintada com um rolo', '(min-width: 900px) 400px, 72vw'),
+    'FOTO_PANO_G': foto('folhas-no-pano', 'Folhas, flores e conchas em cima de um pano, ao lado das tintas', '(min-width: 900px) 400px, 72vw'),
 }
 
 MORADA_LD = {'@type': 'PostalAddress', 'streetAddress': RUA, 'addressLocality': 'Arrifana', 'addressRegion': 'Aveiro',
@@ -196,6 +224,7 @@ JSONLD = {
 
 
 def cabeca(meta, slug):
+    # A regra @view-transition vai aqui, antes do CSS: numa folha à parte o Chrome às vezes lê-a tarde e desiste da passagem.
     url = SITE + meta['url']
     noindex = '\n  <meta name="robots" content="noindex" />' if meta.get('noindex') else ''
     ld = ''
@@ -224,11 +253,11 @@ def cabeca(meta, slug):
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
   <meta name="twitter:card" content="summary_large_image" />
+  <style>@media (prefers-reduced-motion: no-preference) {{ @view-transition {{ navigation: auto; }} }}</style>
   <link rel="preload" as="font" type="font/woff2" href="/assets/fonts/gabarito.woff2" crossorigin />
   <link rel="stylesheet" href="/assets/css/site.css" />
   <script>document.documentElement.classList.add('js')</script>
-  <script src="/assets/js/sininhos.js" defer></script>
-  <script src="/assets/js/site.js" defer></script>
+  <script src="/assets/js/site.js" defer onerror="document.documentElement.classList.remove('js')"></script>
   <script src="/assets/js/mapa.js" defer></script>{ld}
 </head>'''
 
@@ -290,11 +319,13 @@ def ler_pagina(slug):
 
 
 def main():
+    # role="main" em vez de <main>: a versão de 24 dez trocava de página por JavaScript e procurava um <main>. Quem ainda a
+    # tiver aberta no telemóvel não o encontra e abre a página inteira, com o estilo novo. Mais tarde pode voltar a ser <main>.
     for slug, info in PAGINAS.items():
         meta, corpo = ler_pagina(slug)
         meta.update(info)
         html = '\n'.join([cabeca(meta, slug), f'<body class="pagina-{slug}">', cabecalho(info['nav']),
-                          '  <main id="conteudo">', corpo, '  </main>', rodape(), '</body>', '</html>', ''])
+                          '  <div class="conteudo" id="conteudo" role="main">', corpo, '  </div>', rodape(), '</body>', '</html>', ''])
         destino = RAIZ / info['saida']
         destino.parent.mkdir(parents=True, exist_ok=True)
         destino.write_text(html, encoding='utf-8')

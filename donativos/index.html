@@ -21,11 +21,11 @@
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
   <meta name="twitter:card" content="summary_large_image" />
+  <style>@media (prefers-reduced-motion: no-preference) { @view-transition { navigation: auto; } }</style>
   <link rel="preload" as="font" type="font/woff2" href="/assets/fonts/gabarito.woff2" crossorigin />
   <link rel="stylesheet" href="/assets/css/site.css" />
   <script>document.documentElement.classList.add('js')</script>
-  <script src="/assets/js/sininhos.js" defer></script>
-  <script src="/assets/js/site.js" defer></script>
+  <script src="/assets/js/site.js" defer onerror="document.documentElement.classList.remove('js')"></script>
   <script src="/assets/js/mapa.js" defer></script>
 </head>
 <body class="pagina-donativos">
@@ -46,23 +46,19 @@
       </nav>
     </div>
   </header>
-  <main id="conteudo">
-<section class="entrada">
-        <div class="entrada__texto contentor">
+  <div class="conteudo" id="conteudo" role="main">
+<section class="entrada entrada--donativos contentor">
+        <div class="entrada__texto">
           <h1>Donativos</h1>
           <p class="entrada__frase">Os teus donativos ajudam-nos a suportar atividades culturais e apoio solidário.</p>
         </div>
-        <div class="varao varao--um"><div class="varao__sinos contentor"><div class="sino sino--grande"><i class="sino__peca" data-sino="donativos" aria-hidden="true"><noscript><img src="/assets/img/sino-escuro.webp" width="896" height="896" alt="" /></noscript></i><span class="sino__texto"><span>MB WAY</span><strong>935 913 401</strong><small>Chamada para rede móvel nacional</small><button type="button" class="copiar" data-copiar="935913401" data-copiado="Número copiado">Copiar<span class="so-leitor"> o número</span></button></span></div></div></div>
-        <div class="entrada__resto contentor">
-          <dl class="conta">
-            <dt>Transferência bancária (IBAN)</dt>
-            <dd>PT50 0045 3161 4041 2847 9511 7</dd>
-          </dl>
-          <button type="button" class="copiar" data-copiar="PT50004531614041284795117" data-copiado="IBAN copiado">Copiar<span class="so-leitor"> o IBAN</span></button>
-          <p>Se precisares de recibo, <a href="/contactos/">contacta-nos</a> depois do donativo.</p>
+        <div class="placas">
+          <div class="placa tema-donativos"><svg class="sininho" viewBox="0 0 64 124" aria-hidden="true"><path class="sininho__fio" d="M32 0v45"/><g transform="translate(0 44)"><circle class="sininho__argola" cx="32" cy="8.5" r="5.75"/><path d="M32 13C21 13 16.2 20.6 15 31.5 13.9 42 11.6 48.9 5.2 56.3c-1.9 2.2-.8 5.3 2.1 5.8 7.7 1.4 16 2.1 24.7 2.1s17-.7 24.7-2.1c2.9-.5 4-3.6 2.1-5.8C52.4 48.9 50.1 42 49 31.5 47.8 20.6 43 13 32 13Z"/><path class="sininho__badalo" d="M22.6 67.8c3 .2 6.2.3 9.4.3s6.4-.1 9.4-.3a9.5 9.5 0 0 1-18.8 0Z"/></g></svg><h2>MB WAY</h2><p class="placa__forte placa__numero">935 913 401</p><small>Chamada para rede móvel nacional</small><button type="button" class="copiar" data-copiar="935913401" data-copiado="Número copiado"><span data-copiar-texto>Copiar</span><span class="so-leitor"> o número</span></button></div>
+          <div class="placa tema-iban"><svg class="sininho" viewBox="0 0 64 124" aria-hidden="true"><path class="sininho__fio" d="M32 0v45"/><g transform="translate(0 44)"><circle class="sininho__argola" cx="32" cy="8.5" r="5.75"/><path d="M32 13C21 13 16.2 20.6 15 31.5 13.9 42 11.6 48.9 5.2 56.3c-1.9 2.2-.8 5.3 2.1 5.8 7.7 1.4 16 2.1 24.7 2.1s17-.7 24.7-2.1c2.9-.5 4-3.6 2.1-5.8C52.4 48.9 50.1 42 49 31.5 47.8 20.6 43 13 32 13Z"/><path class="sininho__badalo" d="M22.6 67.8c3 .2 6.2.3 9.4.3s6.4-.1 9.4-.3a9.5 9.5 0 0 1-18.8 0Z"/></g></svg><h2>Transferência bancária (IBAN)</h2><p class="placa__iban"><span>PT50 0045 3161 4041</span> <span>2847 9511 7</span></p><button type="button" class="copiar" data-copiar="PT50004531614041284795117" data-copiado="IBAN copiado"><span data-copiar-texto>Copiar</span><span class="so-leitor"> o IBAN</span></button></div>
         </div>
+        <p class="entrada__recibo">Se precisares de recibo, <a href="/contactos/">contacta-nos</a> depois do donativo.</p>
       </section>
-  </main>
+  </div>
   <footer class="rodape">
     <div class="contentor rodape__grelha">
       <a class="rodape__marca" href="/" aria-label="Sininhos Oportunos, página inicial">

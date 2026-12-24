@@ -1,19 +1,20 @@
 <!doctype html>
-<!-- A imagem de partilha (assets/img/og.jpg, 1200x630). Tira-se com o _source/fotografar.mjs. -->
+<!-- A imagem de partilha (assets/img/og.jpg, 1200x630). Tira-se com o _source/fotografar.mjs, que troca {{SININHO}} pelo do site. -->
 <html lang="pt-PT"><head><meta charset="utf-8"><title>Partilha</title><link rel="stylesheet" href="/assets/css/site.css">
 <style>
 body { width: 1200px; height: 630px; min-height: 0; overflow: hidden; align-items: center; }
-body > img { height: 226px; width: auto; margin: 40px 0 36px; }
-.varao { width: 1200px; }
-.varao__sinos { padding: 0 70px; gap: 30px; }
-.varao .sino { --largo: 218px; --fio: 40px; }
-.varao .sino:nth-child(2) { --fio: 74px; }
-.varao .sino:nth-child(3) { --fio: 30px; }
-.varao .sino:nth-child(4) { --fio: 60px; }
+body > img { height: 222px; width: auto; margin: 34px 0 30px; }
+.quadro { width: 1120px; grid-template-columns: 1fr 1fr 2.1fr 1fr 1fr; grid-auto-rows: 300px; gap: 14px; }
+.quadro .bloco { padding: 90px 20px 24px; border-radius: 32px; grid-area: auto; }
+.quadro .bloco strong { font-size: 27px; }
+.quadro .bloco--foto { padding: 90px 28px 28px; }
+.quadro .bloco--foto strong { font-size: 46px; }
+.quadro .sininho { width: 46px; right: 24px; animation: none; }
 </style></head>
-<body><img src="/assets/img/logo@2x.webp" alt=""><div class="varao"><div class="varao__sinos">
-<div class="sino"><i class="sino__peca" data-sino="loja"></i></div>
-<div class="sino"><i class="sino__peca" data-sino="doar"></i></div>
-<div class="sino"><i class="sino__peca" data-sino="aulas"></i></div>
-<div class="sino"><i class="sino__peca" data-sino="donativos"></i></div>
-</div></div><script src="/assets/js/sininhos.js"></script></body></html>
+<body><img src="/assets/img/logo@2x.webp" alt=""><div class="quadro">
+<div class="bloco tema-loja">{{SININHO}}<strong>Loja</strong></div>
+<div class="bloco tema-doar">{{SININHO}}<strong>Doar bens</strong></div>
+<div class="bloco bloco--foto tema-aulas"><span class="fundo"><img class="foto" src="/assets/img/maos-a-pintar-1152.webp" alt=""></span>{{SININHO}}<strong>Aulas de artes gratuitas</strong></div>
+<div class="bloco tema-donativos">{{SININHO}}<strong>Donativos</strong></div>
+<div class="bloco tema-alimentos">{{SININHO}}<strong>Bens alimentares</strong></div>
+</div></body></html>

@@ -21,11 +21,11 @@
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
   <meta name="twitter:card" content="summary_large_image" />
+  <style>@media (prefers-reduced-motion: no-preference) { @view-transition { navigation: auto; } }</style>
   <link rel="preload" as="font" type="font/woff2" href="/assets/fonts/gabarito.woff2" crossorigin />
   <link rel="stylesheet" href="/assets/css/site.css" />
   <script>document.documentElement.classList.add('js')</script>
-  <script src="/assets/js/sininhos.js" defer></script>
-  <script src="/assets/js/site.js" defer></script>
+  <script src="/assets/js/site.js" defer onerror="document.documentElement.classList.remove('js')"></script>
   <script src="/assets/js/mapa.js" defer></script>
 </head>
 <body class="pagina-aulas-de-artes">
@@ -46,22 +46,21 @@
       </nav>
     </div>
   </header>
-  <main id="conteudo">
-<section class="entrada">
-        <div class="entrada__texto contentor">
+  <div class="conteudo" id="conteudo" role="main">
+<section class="entrada contentor">
+        <div class="entrada__texto">
           <h1>Aulas de&nbsp;artes gratuitas</h1>
           <p class="entrada__frase">Desenho, pintura e atividades artísticas para crianças.</p>
           <p>Para saberes se há vagas, fala connosco.</p>
           <p><span class="telefone"><a href="tel:+351935913401">935 913 401</a><small>Chamada para rede móvel nacional</small></span></p>
         </div>
-        <div class="varao varao--um"><div class="varao__sinos contentor"><div class="sino sino--grande"><i class="sino__peca" data-sino="aulas" aria-hidden="true"><noscript><img src="/assets/img/sino-dourado.webp" width="896" height="896" alt="" /></noscript></i><span class="sino__texto"><span>Sábados</span><strong>10h – 12h</strong><span>A partir dos 10 anos</span></span></div></div></div>
+        <div class="placa tema-aulas"><span class="fundo"><img class="foto " src="/assets/img/maos-a-pintar-576.webp" srcset="/assets/img/maos-a-pintar-576.webp 576w, /assets/img/maos-a-pintar-1152.webp 1152w" sizes="(min-width: 1368px) 550px, (min-width: 900px) 42vw, calc(100vw - 40px)" width="1152" height="1440" alt="Mãos de crianças a pintar folhas de outono" fetchpriority="high" decoding="async" /></span><svg class="sininho" viewBox="0 0 64 124" aria-hidden="true"><path class="sininho__fio" d="M32 0v45"/><g transform="translate(0 44)"><circle class="sininho__argola" cx="32" cy="8.5" r="5.75"/><path d="M32 13C21 13 16.2 20.6 15 31.5 13.9 42 11.6 48.9 5.2 56.3c-1.9 2.2-.8 5.3 2.1 5.8 7.7 1.4 16 2.1 24.7 2.1s17-.7 24.7-2.1c2.9-.5 4-3.6 2.1-5.8C52.4 48.9 50.1 42 49 31.5 47.8 20.6 43 13 32 13Z"/><path class="sininho__badalo" d="M22.6 67.8c3 .2 6.2.3 9.4.3s6.4-.1 9.4-.3a9.5 9.5 0 0 1-18.8 0Z"/></g></svg><dl class="placa__horas"><div><dt>Sábados</dt><dd>10h – 12h</dd></div></dl><p>A partir dos 10 anos</p></div>
       </section>
 
       <section class="galeria contentor aparece" aria-label="Fotografias das aulas">
-        <img class="foto " src="/assets/img/folhas-pintadas-576.webp" srcset="/assets/img/folhas-pintadas-576.webp 576w, /assets/img/folhas-pintadas-1152.webp 1152w" sizes="(min-width: 900px) 290px, 72vw" width="1152" height="1440" alt="Folhas pintadas e carimbadas no papel, com uma paleta de tintas" loading="lazy" decoding="async" />
-        <img class="foto " src="/assets/img/abobora-576.webp" srcset="/assets/img/abobora-576.webp 576w, /assets/img/abobora-1152.webp 1152w" sizes="(min-width: 900px) 290px, 72vw" width="1152" height="1440" alt="Abóbora de Halloween a ser pintada com um rolo" loading="lazy" decoding="async" />
-        <img class="foto " src="/assets/img/maos-a-pintar-576.webp" srcset="/assets/img/maos-a-pintar-576.webp 576w, /assets/img/maos-a-pintar-1152.webp 1152w" sizes="(min-width: 900px) 290px, 72vw" width="1152" height="1440" alt="Mãos de crianças a pintar folhas de outono" loading="lazy" decoding="async" />
-        <img class="foto " src="/assets/img/folhas-no-pano-576.webp" srcset="/assets/img/folhas-no-pano-576.webp 576w, /assets/img/folhas-no-pano-1152.webp 1152w" sizes="(min-width: 900px) 290px, 72vw" width="1152" height="1440" alt="Folhas, flores e conchas em cima de um pano, ao lado das tintas" loading="lazy" decoding="async" />
+        <img class="foto " src="/assets/img/folhas-pintadas-576.webp" srcset="/assets/img/folhas-pintadas-576.webp 576w, /assets/img/folhas-pintadas-1152.webp 1152w" sizes="(min-width: 900px) 400px, 72vw" width="1152" height="1440" alt="Folhas pintadas e carimbadas no papel, com uma paleta de tintas" loading="lazy" decoding="async" />
+        <img class="foto " src="/assets/img/abobora-576.webp" srcset="/assets/img/abobora-576.webp 576w, /assets/img/abobora-1152.webp 1152w" sizes="(min-width: 900px) 400px, 72vw" width="1152" height="1440" alt="Abóbora de Halloween a ser pintada com um rolo" loading="lazy" decoding="async" />
+        <img class="foto " src="/assets/img/folhas-no-pano-576.webp" srcset="/assets/img/folhas-no-pano-576.webp 576w, /assets/img/folhas-no-pano-1152.webp 1152w" sizes="(min-width: 900px) 400px, 72vw" width="1152" height="1440" alt="Folhas, flores e conchas em cima de um pano, ao lado das tintas" loading="lazy" decoding="async" />
       </section>
       <section class="onde contentor aparece" aria-labelledby="onde">
         <div class="mapa" data-fachada-mapa data-src="https://www.google.com/maps?q=40.908562,-8.498339&amp;hl=pt-PT&amp;z=16&amp;output=embed" data-chave="mapa-autorizado" data-titulo="Mapa: Rua da Buciqueira 179B, Arrifana" data-classe="mapa" data-texto="O mapa é da Google e só é carregado depois de tocares no botão. Nessa altura, a Google recebe o teu endereço IP e pode gravar cookies." data-texto-botao="Ver o mapa" data-estado="por-carregar">
@@ -77,7 +76,7 @@
           <p><a class="ligacao" href="https://www.google.com/maps/search/?api=1&amp;query=40.908562%2C-8.498339" target="_blank" rel="noopener">Como chegar</a></p>
         </div>
       </section>
-  </main>
+  </div>
   <footer class="rodape">
     <div class="contentor rodape__grelha">
       <a class="rodape__marca" href="/" aria-label="Sininhos Oportunos, página inicial">
