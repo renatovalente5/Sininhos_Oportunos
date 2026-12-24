@@ -257,7 +257,7 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .rodape { margin-top: var(--espaco); background: var(--folha-clara); padding-block: clamp(44px, 5vw, 72px) 26px; font-size: 1.0625rem; }
 .rodape a { text-decoration: none; }
 @media (hover: hover) { .rodape a:hover { text-decoration: underline; } }
-.rodape__grelha { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr) minmax(0, 1.2fr); gap: 40px; align-items: start; }
+.rodape__grelha { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(max-content, 1fr) minmax(16.5rem, 1.2fr); gap: clamp(24px, 3vw, 40px); align-items: start; }
 .rodape__marca img { height: 84px; width: auto; }
 .rodape__menu { display: grid; grid-template-columns: repeat(2, auto); justify-content: start; gap: 4px 40px; }
 .rodape__menu a, .rodape__contactos a { padding-block: 6px; }
@@ -307,7 +307,7 @@ button { font: inherit; color: inherit; cursor: pointer; }
   .topo__marca img { height: 44px; }
   .topo__botao { min-width: 0; padding-inline: 16px; }
   .topo__barra { gap: 8px; }
-  .rodape__menu { gap: 4px 20px; }
+  .rodape__menu { grid-template-columns: minmax(0, 1fr); }
   .quadro { grid-template-columns: minmax(0, 1fr); }
   .bloco strong { font-size: 1.5625rem; }
   .bloco--foto strong { font-size: 1.75rem; }
