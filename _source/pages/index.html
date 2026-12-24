@@ -1,100 +1,31 @@
 <!--
-titulo: Sininhos Oportunos — Associação Cultural e Solidária em Arrifana
-descricao: A Associação Sininhos Oportunos apoia pessoas através de donativos e de uma loja solidária de bens em segunda mão em Arrifana, Santa Maria da Feira. Junta-te a nós e ajuda a fazer a diferença.
+titulo: Sininhos Oportunos | Associação cultural e solidária em Arrifana
+descricao: Uma associação cultural que apoia quem mais precisa. Loja solidária, recolha de bens e aulas de artes gratuitas para crianças, em Arrifana, Santa Maria da Feira.
 -->
-<jsonld>
-  {
-    "@context": "https://schema.org",
-    "@type": "NGO",
-    "name": "Sininhos Oportunos",
-    "alternateName": "Associação Sininhos Oportunos",
-    "url": "https://sininhosoportunos.pt/",
-    "logo": "https://sininhosoportunos.pt/assets/img/logo.webp",
-    "image": "https://sininhosoportunos.pt/assets/img/og.jpg",
-    "description": "Associação cultural e solidária que apoia pessoas através de donativos e de uma loja solidária de bens em segunda mão.",
-    "email": "geral@sininhosoportunos.pt",
-    "telephone": "+351935913401",
-    "address": {
-      "@type": "PostalAddress",
-      "streetAddress": "Rua da Buciqueira 179B",
-      "addressLocality": "Arrifana",
-      "addressRegion": "Aveiro",
-      "postalCode": "3700-447",
-      "addressCountry": "PT"
-    },
-    "sameAs": [
-      "https://www.facebook.com/sininhosoportunos",
-      "https://www.instagram.com/sininhosoportunos"
-    ]
-  }
-</jsonld>
-
-    <!-- ================= HERO ================= -->
-    <section class="hero hero--home" style="--hero-img:url('/assets/img/hero-inicio.webp')">
-      <div class="hero__inner">
-        <h1 data-reveal="down">Sininhos Oportunos</h1>
-        <p class="hero__sub" data-reveal data-reveal-delay="150">
-          Uma associação cultural que apoia pessoas através de donativos e de uma loja solidária de bens em segunda mão.
-        </p>
-        <div class="hero__actions" data-reveal data-reveal-delay="300">
-          <a class="btn btn--amber btn--lg" href="/donativos/">Fazer Donativo</a>
-          <a class="btn btn--white btn--lg" href="/doar-bens/">Doar Bens</a>
-          <a class="btn btn--ghost btn--lg" href="/loja/">Visitar Loja</a>
-        </div>
-      </div>
-    </section>
-
-    <!-- ================= COMO AJUDAMOS ================= -->
-    <section class="section">
-      <div class="container">
-        <h2 class="section-title" data-reveal>Como ajudamos</h2>
-        <div class="help-grid">
-          <article class="card card--hover help-card" data-reveal>
-            <div class="icon-circle">
-              <svg aria-hidden="true"><use href="/assets/img/icons.svg#ico-heart"></use></svg>
-            </div>
-            <h3>Donativos</h3>
-            <p>O teu contributo ajuda-nos a manter a nossa missão.</p>
-          </article>
-
-          <article class="card card--hover help-card" data-reveal data-reveal-delay="100">
-            <div class="icon-circle">
-              <svg aria-hidden="true"><use href="/assets/img/icons.svg#ico-store"></use></svg>
-            </div>
-            <h3>Loja Solidária</h3>
-            <p>Visita a nossa loja física.</p>
-          </article>
-
-          <article class="card card--hover help-card" data-reveal data-reveal-delay="200">
-            <div class="icon-circle">
-              <svg aria-hidden="true"><use href="/assets/img/icons.svg#ico-checkroom"></use></svg>
-            </div>
-            <h3>Doação de Bens</h3>
-            <p>Aceitamos roupa, brinquedos, mobiliário e outros bens para reutilização.</p>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <!-- ================= DESTAQUES ================= -->
-    <section class="section">
-      <div class="container">
-        <h2 class="section-title" data-reveal>Destaques</h2>
-        <div class="stats" data-reveal>
-          <div class="stats-grid">
-            <div class="stat">
-              <div class="stat__value">1500+</div>
-              <div class="stat__label">Bens reaproveitados</div>
-            </div>
-            <div class="stat">
-              <div class="stat__value">50+</div>
-              <div class="stat__label">Famílias apoiadas</div>
-            </div>
-            <div class="stat">
-              <div class="stat__value">200+</div>
-              <div class="stat__label">Doações recebidas</div>
-            </div>
+      <section class="abertura">
+        <h1 class="contentor">Uma associação cultural que apoia quem mais precisa.</h1>
+        <nav class="varao" aria-label="O que procuras">
+          <div class="varao__sinos contentor">
+          {{SINOS}}
           </div>
+        </nav>
+      </section>
+
+      <section class="artes contentor aparece" aria-labelledby="artes">
+        <div class="artes__fotos">
+          {{FOTO_FOLHAS}}
+          {{FOTO_MAOS}}
         </div>
-      </div>
-    </section>
+        <div class="artes__texto">
+          <h2 id="artes">Aulas de&nbsp;artes gratuitas</h2>
+          <p>Desenho, pintura e atividades artísticas para crianças a partir dos 10 anos. Aos sábados, das 10h às 12h.</p>
+          <a class="botao" href="/aulas-de-artes/">Ver as aulas</a>
+        </div>
+      </section>
+
+      <section class="frase contentor aparece" aria-labelledby="alimentos">
+        <h2 id="alimentos">Às quartas-feiras e aos sábados distribuímos bens alimentares.</h2>
+        <a class="ligacao" href="/sobre/">Conhecer a associação</a>
+      </section>
+
+      {{ONDE}}

@@ -6,7 +6,7 @@ de bens em segunda mão, em Arrifana (Santa Maria da Feira, Aveiro).
 - **Stack:** site estático (HTML/CSS/JS), sem framework e sem dependências. Alojado num **Worker da Cloudflare** só de
   ficheiros (`sininhos-oportunos-site`) desde 14 dez 2026 (já não no GitHub Pages).
 - **Domínio:** [sininhosoportunos.pt](https://sininhosoportunos.pt/)
-- **Sem cookies, sem analytics, sem pedidos a terceiros** (as tipografias e os ícones estão no próprio site).
+- **Sem cookies nem analytics.** O único pedido a terceiros é o mapa da Google, e só depois de se tocar em «Ver o mapa».
 
 Substitui a versão anterior em Angular + Docker + Nginx, que corria numa VPS
 (repositório antigo: `renatovalente5/SininhosOportunos`).
@@ -22,19 +22,23 @@ Abre <http://localhost:8120>.
 ## Estrutura
 
 ```
-index.html            Início
-loja/                 Loja Solidária
-doar-bens/            Doar Bens
-donativos/            Fazer Donativo (MB WAY + IBAN)
-sobre/                Sobre Nós
-contactos/            Contactos (formulário → mailto)
+index.html            Início: os quatro sininhos no varão, que são a navegação
+loja/                 Loja solidária
+doar-bens/            Doar bens
+aulas-de-artes/       Aulas de artes gratuitas
+donativos/            Donativos (MB WAY no sininho, IBAN)
+sobre/                A associação
+contactos/            Contactos e mapa
 legal/                Política de Privacidade
 404.html              Página de erro
-assets/               css, js, imagens, ícones, fontes
-_source/              ferramentas e originais (não faz parte do site)
-CNAME                 domínio personalizado do GitHub Pages
-.nojekyll             desliga o processamento Jekyll
+assets/css/site.css   o estilo todo
+assets/js/site.js     cabeçalho, menu, balanço dos sininhos, copiar
+assets/js/mapa.js     a fachada do mapa da Google (legal-comum 1.1.8): só carrega ao tocar
+_source/              gerador, páginas e fotografias (não faz parte do site)
 ```
+
+As fotografias são das aulas de artes e vêm da página de Facebook da associação. Não mostram caras.
+A imagem de partilha (`assets/img/og.jpg`) é uma fotografia de `_source/partilha.html` a 1200×630.
 
 ## Editar o site
 
