@@ -232,6 +232,8 @@ button { font: inherit; color: inherit; cursor: pointer; }
 @media (hover: hover) { .tema-iban .copiar:hover { background: #fff; } }
 .aviso { position: fixed; left: 50%; bottom: max(24px, env(safe-area-inset-bottom)); z-index: 40; transform: translate(-50%, 24px); opacity: 0; pointer-events: none; background: #fff; color: var(--tinta); box-shadow: 0 6px 32px rgba(8, 28, 14, .3); padding: 14px 24px; border-radius: 999px; transition: opacity .2s, transform .2s; width: max-content; max-width: calc(100vw - 40px); text-align: center; }
 .aviso.visto { opacity: 1; transform: translate(-50%, 0); }
+/* enquanto não se vê, sai da borda de baixo no fim da página: o Safari do iPhone lia-o a ele, e a cor da faixa não seguia por trás da barra */
+.assinatura-rd-vista .aviso:not(.visto) { translate: 0 90px; transition: opacity .2s, transform .2s, translate 0s .2s; }
 
 /* ---- associação ---- */
 .fazemos h2 { margin-bottom: 28px; }
