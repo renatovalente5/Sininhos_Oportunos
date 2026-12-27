@@ -253,6 +253,8 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .legal h2 { font-size: 1.5rem; letter-spacing: -.01em; margin: 40px 0 10px; }
 .legal p + p { margin-top: 12px; }
 .legal a { overflow-wrap: anywhere; }
+.legal ul { list-style: disc; margin-block: 12px; padding-left: 1.2em; }
+.legal li + li { margin-top: 8px; }
 
 /* ---- rodapé ---- */
 .rodape { margin-top: var(--espaco); background: var(--folha-clara); padding-top: clamp(44px, 5vw, 72px); font-size: 1.0625rem; }
@@ -269,6 +271,7 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .rodape .telefone a { font-size: 1em; font-weight: 400; }
 .rodape .telefone small { padding-left: 26px; margin-bottom: 4px; }
 .rodape__fim { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px 24px; margin-top: clamp(32px, 4vw, 56px); font-size: .9375rem; color: var(--tinta-2); }
+.rodape__legal { display: flex; flex-wrap: wrap; gap: 8px 24px; }
 
 /* ---- telemóvel e tablet ---- */
 @media (max-width: 62.49em) {
@@ -297,13 +300,12 @@ button { font: inherit; color: inherit; cursor: pointer; }
 @media (max-width: 43.74em) {
   .linhas > div { grid-template-columns: minmax(0, 1fr); }
   .rodape__menu { gap: 4px 32px; }
-  .rodape__fim { flex-wrap: nowrap; gap: 12px; font-size: .875rem; }
+  .rodape__fim { flex-direction: column-reverse; gap: 14px; font-size: .875rem; }
   .assinatura-rd { font-size: .875rem; }
 }
 @media (max-width: 22.49em) {
   .topo__marca img { height: calc(54px - 6px * var(--p, 0)); }
   .topo__barra { gap: 12px; }
-  .rodape__fim { flex-wrap: wrap; }
 }
 @media (max-width: 18.74em) {          /* ecrãs mínimos ou letra muito aumentada: um bloco por linha */
   :root { --margem: 14px; }
